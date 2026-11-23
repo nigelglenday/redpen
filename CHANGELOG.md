@@ -3,6 +3,13 @@
 All notable changes to redpen. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.3] - 2026-11-22
+
+### Fixed
+- **The on-page hint says Ctrl+A and Ctrl+E** (redpen#6). 0.4.2 moved the shortcuts to Ctrl but
+  the hint at the bottom of every page still said "select text + A", so pressing A did nothing.
+  The hint now names Ctrl+A, right-click and Ctrl+E; so does the start-up message.
+
 ## [0.4.2] - 2026-11-20
 
 ### Fixed
