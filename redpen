@@ -229,7 +229,7 @@ OVERLAY = r"""
 
   var hint = document.createElement('div');
   hint.className = '__ann-hint';
-  hint.textContent = 'select text + A  ·  \u2325 option-click anything  ·  shift-drag a box  ·  E edits text  ·  esc cancels';
+  hint.textContent = 'select text + Ctrl+A (or right-click)  ·  \u2325 option-click anything  ·  shift-drag a box  ·  Ctrl+E edits text  ·  esc cancels';
   document.body.appendChild(hint);
   setTimeout(function(){ hint.style.transition='opacity .6s'; hint.style.opacity='0'; }, 6000);
 
@@ -1991,7 +1991,7 @@ def _deliver(served_dir, outdir, n, files=None, hook=None):
     return False, why, None
 
 
-VERSION = "0.4.2"
+VERSION = "0.4.3"
 
 STARTED = time.time()
 LAST_USE = STARTED   # last request that was not the overlay's background poll
@@ -2213,7 +2213,7 @@ def main():
             if Handler.on_send else "  comments are collected only, nobody will be woken")
         if Handler.on_send:
             _drain_queue(Handler.served_dir, outdir, Handler.on_send, Handler.target_name)
-        say("  select text + A, option-click (\u2325) anything, or shift-drag a box. E edits text. ctrl-c to stop.")
+        say("  select text + Ctrl+A (or right-click), option-click (\u2325) anything, or shift-drag a box. Ctrl+E edits text. ctrl-c to stop.")
         if a.bookmarklet:
             # For a page this server does not serve. Works where the site's CSP
             # allows an injected script; strict script-src (GitHub, most banks)
