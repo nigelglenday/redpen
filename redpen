@@ -1546,7 +1546,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def handle_one_request(self):
         # Every request counts as use except the overlay's own 10-second poll:
         # a tab left open for a week would otherwise keep the server alive
-        # forever, which is how 45 of them piled up on the M3 (toolkit#36).
+        # forever, which is how 45 of them piled up on one machine.
         global LAST_USE
         super().handle_one_request()
         path = getattr(self, "path", "") or ""
@@ -1991,7 +1991,7 @@ def _deliver(served_dir, outdir, n, files=None, hook=None):
     return False, why, None
 
 
-VERSION = "0.4.3"
+VERSION = "0.4.4"
 
 STARTED = time.time()
 LAST_USE = STARTED   # last request that was not the overlay's background poll
@@ -2088,8 +2088,8 @@ def _drain_queue(served_dir, outdir, hook, target):
 def _idle_exit(httpd, hours):
     """Stop the server after `hours` with no use, so forgotten ones go away.
 
-    Agents start a redpen per page and rarely stop it; on the M3 they piled up
-    to 45 processes, some days old (toolkit#36). Waits while comments are
+    Agents start a redpen per page and rarely stop it; on one machine they piled up
+    to 45 processes, some days old. Waits while comments are
     queued for delivery, so nothing he sent is dropped."""
     import threading
 
