@@ -3,6 +3,11 @@
 All notable changes to redpen. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.4] - 2026-12-12
+
+### Changed
+- Tests and notes use neutral addresses.
+
 ## [0.4.3] - 2026-11-22
 
 ### Fixed
@@ -19,13 +24,13 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 - **The shortcuts need Ctrl: Ctrl+A comments on the selected text, Ctrl+E toggles edit mode.**
-  Plain A and E now always type. Nigel asked for this on 20 Nov.
+  Plain A and E now always type. This was a requested change.
 
 ## [0.4.1] - 2026-11-20
 
 ### Fixed
 - **The tailnet address is found without ifconfig.** Ubuntu ships no `ifconfig`, so on
-  Stonehenge (the M3's Linux replacement) redpen could not find the address to bind to.
+  a Linux server redpen could not find the address to bind to.
   It now asks `ip -4 -o addr show tailscale0` first, then `tailscale ip -4` (not on a Mac,
   where the CLI can print a GUI error and exit 0), then `ifconfig` as before. Every answer
   must be a Tailscale address (100.64.0.0/10). Unit tests in `tests/test_tailnet_ip.py`
@@ -47,7 +52,7 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **A server stops itself after 24 hours unused.** `--idle-hours H` sets the limit
   (0 = never). A page load, comment or edit counts as use; the overlay's background
   poll does not, so an open tab does not keep it alive. Queued comments are delivered
-  before it stops. 45 forgotten servers had piled up on the M3 (toolkit#36).
+  before it stops. 45 forgotten servers had piled up on one machine.
 
 ## [0.2.1] - 2026-11-03
 
