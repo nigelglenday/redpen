@@ -3,6 +3,14 @@
 All notable changes to redpen. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.5] - 2026-12-15
+
+### Fixed
+- **Letters typed twice in edit mode.** After you sent an edit and edited the same block again, every
+  letter came out doubled ("tthhee"). Each new edit record added another set of key handlers to the
+  block. The block now gets one set, which looks up its current record. Test: `tests/e2e_typing.mjs`
+  (headless; needs `playwright-core`). Pages already open keep the old script until redpen restarts.
+
 ## [0.4.4] - 2026-12-12
 
 ### Changed
