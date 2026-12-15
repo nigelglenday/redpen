@@ -1171,19 +1171,29 @@ OVERLAY = r"""
     // wording, not a word processor.
   }
 
-  function wire(r) {
-    if (r.wired) return;
-    r.wired = true;
-    var el = r.el;
-    el.addEventListener('input', function () { refresh(r); });
-    el.addEventListener('beforeinput', function (e) { onBeforeInput(r, e); });
+  function wire(r0) {
+    // Once per element. Leaving edit mode drops a block's record and editing it
+    // again makes a new one; wiring each new record added another set of
+    // handlers, and every letter was inserted once per set ("tthhee"). The
+    // handlers look the current record up instead of closing over the first.
+    var el = r0.el;
+    if (el.__rpWired) return;
+    el.__rpWired = true;
+    function cur() { return edits.filter(function (x) { return x.el === el; })[0] || null; }
+    el.addEventListener('input', function () { var r = cur(); if (r) refresh(r); });
+    el.addEventListener('beforeinput', function (e) {
+      var r = cur();
+      if (r) onBeforeInput(r, e);
+      else if (el.isContentEditable) e.preventDefault();
+    });
     // Paste is plain text only. Rich paste drags in another page's markup,
     // which the agent would then dutifully try to reproduce.
     el.addEventListener('paste', function (e) {
       if (!el.isContentEditable) return;
       e.preventDefault();
       var t = (e.clipboardData || window.clipboardData).getData('text/plain') || '';
-      if (t) trackedInsert(r, t);
+      var r = cur();
+      if (t && r) trackedInsert(r, t);
     });
     el.addEventListener('drop', function (e) {
       if (el.isContentEditable) e.preventDefault();
@@ -1198,13 +1208,15 @@ OVERLAY = r"""
       // Undo is ours: the browser's history never saw the tracked edits.
       if ((e.metaKey || e.ctrlKey) && (e.key === 'z' || e.key === 'Z' || e.key === 'y')) {
         e.preventDefault();
-        if (e.key === 'z' && !e.shiftKey) trackedUndo(r);
+        var r = cur();
+        if (e.key === 'z' && !e.shiftKey && r) trackedUndo(r);
         return;
       }
       if (e.key === 'Enter') {
         // A line break, not a new paragraph: a new block is a cross-block edit.
         e.preventDefault();
-        trackedInsert(r, '', true);
+        var r = cur();
+        if (r) trackedInsert(r, '', true);
       }
     });
   }
@@ -1991,7 +2003,7 @@ def _deliver(served_dir, outdir, n, files=None, hook=None):
     return False, why, None
 
 
-VERSION = "0.4.4"
+VERSION = "0.4.5"
 
 STARTED = time.time()
 LAST_USE = STARTED   # last request that was not the overlay's background poll
